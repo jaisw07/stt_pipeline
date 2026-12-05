@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- stt_pipeline project-specific ---
+docs/PLAN.md
+data/raw/
+checkpoints/
