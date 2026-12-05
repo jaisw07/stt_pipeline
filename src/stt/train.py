@@ -144,7 +144,9 @@ def train(
         checkpoint_path = Path(checkpoint_path)
         checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"model": model.state_dict(), "epochs": epoch, "loss": history["loss"]}, checkpoint_path)
-        log(f"checkpoint saved to {checkpoint_path}")
+        repo_root = DEFAULT_CHECKPOINT.parents[1]
+        shown = checkpoint_path.relative_to(repo_root) if checkpoint_path.is_relative_to(repo_root) else checkpoint_path
+        log(f"checkpoint saved to {shown.as_posix()}")  # repo-relative: no local paths in logs
     return history
 
 
